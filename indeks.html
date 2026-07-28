@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Arya Wibisono</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['Space Grotesk', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0e0e11;
+      --bg-secondary: #16161a;
+      --fg: #f0ece2;
+      --fg-muted: #8a8a96;
+      --accent: #e8c547;
+      --accent-soft: rgba(232, 197, 71, 0.12);
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.07);
+      --glow: rgba(232, 197, 71, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--bg); color: var(--fg); }
+    body { font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* Animated blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+      animation: blobFloat 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .blob-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      top: -10%; left: -10%;
+      animation-duration: 14s;
+    }
+    .blob-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #e85d47 0%, transparent 70%);
+      bottom: 10%; right: -5%;
+      animation-duration: 18s;
+      animation-delay: -4s;
+    }
+    .blob-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #47e8b7 0%, transparent 70%);
+      top: 50%; left: 30%;
+      animation-duration: 16s;
+      animation-delay: -8s;
+    }
+
+    @keyframes blobFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+      100% { transform: translate(30px, -10px) scale(1.05); }
+    }
+
+    /* Noise overlay */
+    .noise-overlay::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Grid pattern */
+    .grid-pattern {
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridShift 20s linear infinite;
+    }
+    @keyframes gridShift {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* Avatar ring */
+    .avatar-ring {
+      background: conic-gradient(
+        var(--accent) 0deg,
+        #e85d47 90deg,
+        #47e8b7 180deg,
+        var(--accent) 270deg,
+        var(--accent) 360deg
+      );
+      animation: ringRotate 6s linear infinite;
+    }
+    @keyframes ringRotate {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Status pulse */
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: #47e8b7;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 0; transform: scale(2.2); }
+    }
+
+    /* Stat counter */
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stat-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-soft);
+      transform: translateY(-4px);
+    }
+
+    /* Section glass */
+    .glass-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+    }
+
+    /* Skill bar */
+    .skill-track {
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 8px;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #e85d47);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .skill-fill.animated { transform: scaleX(1); }
+
+    /* Portfolio card */
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portfolio-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .portfolio-card img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portfolio-card:hover img {
+      transform: scale(1.08);
+    }
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14,14,17,0.95) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+
+    /* Tab nav */
+    .tab-btn {
+      position: relative;
+      color: var(--fg-muted);
+      transition: color 0.3s ease;
+      padding: 8px 0;
+    }
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-btn.active { color: var(--accent); }
+    .tab-btn.active::after { width: 100%; }
+    .tab-btn:hover { color: var(--fg); }
+
+    /* Tab content */
+    .tab-content { display: none; animation: fadeUp 0.5s ease forwards; }
+    .tab-content.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Social icon */
+    .social-icon {
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .social-icon:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--accent-soft);
+      transform: translateY(-3px);
+    }
+
+    /* Tag */
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(232, 197, 71, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .tag:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Timeline */
+    .timeline-line {
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--bg);
+      z-index: 1;
+    }
+
+    /* Contact form input */
+    .form-input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: var(--fg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      outline: none;
+      width: 100%;
+    }
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .form-input::placeholder { color: var(--fg-muted); }
+
+    /* CTA button */
+    .cta-btn {
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+    .cta-btn:hover::before { transform: translateX(100%); }
+    .cta-btn:hover {
+      box-shadow: 0 0 30px var(--glow);
+      transform: translateY(-2px);
+    }
+
+    .outline-btn {
+      background: transparent;
+      color: var(--fg);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+    .outline-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating particles canvas */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent);
+      color: var(--fg);
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Marquee */
+    .marquee-track {
+      display: flex;
+      gap: 40px;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-family: 'Syne', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--border);
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+    .marquee-item:hover {
+      -webkit-text-stroke: 1px var(--accent);
+      color: var(--accent-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .marquee-item { font-size: 28px; }
+      .blob { opacity: 0.2; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="noise-overlay">
+
+  <!-- Particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50" style="background: rgba(14,14,17,0.7); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="font-display font-800 text-xl tracking-tight" style="color: var(--accent);">AW.</a>
+      <div class="hidden md:flex items-center gap-8 text-sm" style="color: var(--fg-muted);">
+        <a href="#about" class="hover:text-white transition-colors">Tentang</a>
+        <a href="#skills" class="hover:text-white transition-colors">Keahlian</a>
+        <a href="#portfolio" class="hover:text-white transition-colors">Karya</a>
+        <a href="#contact" class="hover:text-white transition-colors">Kontak</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden text-xl" style="color: var(--fg-muted);">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 text-sm" style="color: var(--fg-muted);">
+      <a href="#about" class="block py-2 hover:text-white transition-colors">Tentang</a>
+      <a href="#skills" class="block py-2 hover:text-white transition-colors">Keahlian</a>
+      <a href="#portfolio" class="block py-2 hover:text-white transition-colors">Karya</a>
+      <a href="#contact" class="block py-2 hover:text-white transition-colors">Kontak</a>
+    </div>
+  </nav>
+
+  <main class="relative z-10">
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-6 pt-20 grid-pattern" style="background-size: 80px 80px;">
+      <div class="max-w-5xl w-full text-center">
+        <!-- Avatar -->
+        <div class="flex justify-center mb-8 reveal">
+          <div class="avatar-ring p-[3px] rounded-full">
+            <div class="rounded-full p-[3px]" style="background: var(--bg);">
+              <img
+                src="https://picsum.photos/seed/arya-profile/200/200.jpg"
+                alt="Arya Wibisono"
+                class="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Status badge -->
+        <div class="flex justify-center mb-6 reveal" style="transition-delay: 0.1s;">
+          <div class="flex items-center gap-2 px-4 py-2 rounded-full text-sm" style="background: var(--card); border: 1px solid var(--border);">
+            <span class="relative w-2 h-2 rounded-full status-dot" style="background: #47e8b7;"></span>
+            <span style="color: #47e8b7;">Tersedia untuk proyek baru</span>
+          </div>
+        </div>
+
+        <!-- Name & Title -->
+        <h1 class="font-display font-800 text-5xl md:text-7xl lg:text-8xl leading-[0.95] mb-4 reveal" style="transition-delay: 0.2s;">
+          Arya<br>
+          <span style="color: var(--accent);">Wibisono</span>
+        </h1>
+        <p class="text-lg md:text-xl max-w-xl mx-auto mb-8 reveal" style="color: var(--fg-muted); transition-delay: 0.3s;">
+          Product Designer & Frontend Developer berbasis di Jakarta. Mengubah ide kompleks menjadi pengalaman digital yang bermakna.
+        </p>
+
+        <!-- CTA -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12 reveal" style="transition-delay: 0.4s;">
+          <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-paper-plane mr-2"></i>Mulai Kolaborasi
+          </button>
+          <button class="outline-btn" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+            Lihat Karya
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto reveal" style="transition-delay: 0.5s;">
+          <div class="stat-card rounded-2xl p-5 text-center">
+            <div class="font-display font-800 text-3xl" style="color: var(--accent);" data-count="47">0</div>
+            <div class="text-xs mt-1" style="color: var(--fg-muted);">Proyek Selesai</div>
+          </div>
+          <div class="stat-card rounded-2xl p-5 text-center">
+            <div class="font-display font-800 text-3xl" style="color: var(--accent);" data-count="6">0</div>
+            <div class="text-xs mt-1" style="color: var(--fg-muted);">Tahun Pengalaman</div>
+          </div>
+          <div class="stat-card rounded-2xl p-5 text-center">
+            <div class="font-display font-800 text-3xl" style="color: var(--accent);" data-count="32">0</div>
+            <div class="text-xs mt-1" style="color: var(--fg-muted);">Klien Puas</div>
+          </div>
+          <div class="stat-card rounded-2xl p-5 text-center">
+            <div class="font-display font-800 text-3xl" style="color: var(--accent);" data-count="12">0</div>
+            <div class="text-xs mt-1" style="color: var(--fg-muted);">Penghargaan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal" style="transition-delay: 0.7s;">
+        <span class="text-xs" style="color: var(--fg-muted);">Scroll</span>
+        <div class="w-5 h-8 rounded-full border-2 flex justify-center pt-1" style="border-color: var(--border);">
+          <div class="w-1 h-2 rounded-full" style="background: var(--accent); animation: scrollDot 1.5s ease-in-out infinite;"></div>
+        </div>
+      </div>
+      <style>
+        @keyframes scrollDot {
+          0%, 100% { opacity: 1; transform: translateY(0); }
+          50% { opacity: 0.3; transform: translateY(8px); }
+        }
+      </style>
+    </section>
+
+    <!-- Marquee -->
+    <div class="overflow-hidden py-8" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="marquee-track">
+        <span class="marquee-item">UI/UX DESIGN</span>
+        <span class="marquee-item" style="-webkit-text-stroke-color: var(--accent); color: var(--accent-soft);">FRONTEND DEV</span>
+        <span class="marquee-item">BRANDING</span>
+        <span class="marquee-item" style="-webkit-text-stroke-color: var(--accent); color: var(--accent-soft);">MOTION DESIGN</span>
+        <span class="marquee-item">PRODUCT THINKING</span>
+        <span class="marquee-item" style="-webkit-text-stroke-color: var(--accent); color: var(--accent-soft);">DESIGN SYSTEMS</span>
+        <span class="marquee-item">UI/UX DESIGN</span>
+        <span class="marquee-item" style="-webkit-text-stroke-color: var(--accent); color: var(--accent-soft);">FRONTEND DEV</span>
+        <span class="marquee-item">BRANDING</span>
+        <span class="marquee-item" style="-webkit-text-stroke-color: var(--accent); color: var(--accent-soft);">MOTION DESIGN</span>
+        <span class="marquee-item">PRODUCT THINKING</span>
+        <span class="marquee-item" style="-webkit-text-stroke-color: var(--accent); color: var(--accent-soft);">DESIGN SYSTEMS</span>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <!-- Image -->
+          <div class="reveal">
+            <div class="relative">
+              <div class="rounded-2xl overflow-hidden" style="border: 1px solid var(--border);">
+                <img src="https://picsum.photos/seed/arya-workspace/600/700.jpg" alt="Workspace" class="w-full h-[400px] md:h-[500px] object-cover">
+              </div>
+              <!-- Floating badge -->
+              <div class="absolute -bottom-6 -right-4 md:-right-8 glass-section rounded-2xl p-5">
+                <div class="font-display font-800 text-2xl" style="color: var(--accent);">6+</div>
+                <div class="text-xs" style="color: var(--fg-muted);">Tahun<br>Pengalaman</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text -->
+          <div class="reveal" style="transition-delay: 0.15s;">
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style="color: var(--accent);">Tentang Saya</span>
+            <h2 class="font-display font-800 text-4xl md:text-5xl leading-tight mb-6">
+              Mendesain dengan<br><span style="color: var(--accent);">tujuan & empati</span>
+            </h2>
+            <p class="mb-4 leading-relaxed" style="color: var(--fg-muted);">
+              Saya adalah seorang product designer dan frontend developer yang percaya bahwa desain yang hebat lahir dari pemahaman mendalam terhadap pengguna dan konteks bisnis.
+            </p>
+            <p class="mb-8 leading-relaxed" style="color: var(--fg-muted);">
+              Selama 6 tahun terakhir, saya telah berkolaborasi dengan startup, korporasi, dan agensi kreatif untuk membangun produk digital yang tidak hanya indah secara visual, tetapi juga memberikan dampak nyata pada metrik bisnis dan kepuasan pengguna.
+            </p>
+
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span class="tag">Figma</span>
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Framer Motion</span>
+              <span class="tag">Three.js</span>
+            </div>
+
+            <!-- Social -->
+            <div class="flex gap-3">
+              <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" class="social-icon" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+              <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6" style="border-top: 1px solid var(--border);">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style="color: var(--accent);">Keahlian</span>
+          <h2 class="font-display font-800 text-4xl md:text-5xl">Apa yang saya <span style="color: var(--accent);">kuasai</span></h2>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex justify-center gap-8 mb-12 reveal" style="transition-delay: 0.1s;">
+          <button class="tab-btn active font-semibold text-sm" data-tab="design">Desain</button>
+          <button class="tab-btn font-semibold text-sm" data-tab="dev">Development</button>
+          <button class="tab-btn font-semibold text-sm" data-tab="tools">Tools</button>
+        </div>
+
+        <!-- Design Tab -->
+        <div class="tab-content active" id="tab-design">
+          <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div class="reveal">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">UI Design</span>
+                <span class="text-sm" style="color: var(--accent);">95%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 95%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.05s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">UX Research</span>
+                <span class="text-sm" style="color: var(--accent);">88%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 88%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.1s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Interaction Design</span>
+                <span class="text-sm" style="color: var(--accent);">91%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 91%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.15s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Design Systems</span>
+                <span class="text-sm" style="color: var(--accent);">87%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 87%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.2s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Prototyping</span>
+                <span class="text-sm" style="color: var(--accent);">93%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 93%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.25s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Visual Design</span>
+                <span class="text-sm" style="color: var(--accent);">90%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 90%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dev Tab -->
+        <div class="tab-content" id="tab-dev">
+          <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div class="reveal">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">HTML / CSS</span>
+                <span class="text-sm" style="color: var(--accent);">96%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 96%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.05s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">JavaScript / TypeScript</span>
+                <span class="text-sm" style="color: var(--accent);">85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 85%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.1s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">React / Next.js</span>
+                <span class="text-sm" style="color: var(--accent);">82%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 82%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.15s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Tailwind CSS</span>
+                <span class="text-sm" style="color: var(--accent);">94%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 94%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.2s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Three.js / WebGL</span>
+                <span class="text-sm" style="color: var(--accent);">70%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 70%;"></div></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.25s;">
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Animation (GSAP / Framer)</span>
+                <span class="text-sm" style="color: var(--accent);">88%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="max-width: 88%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools Tab -->
+        <div class="tab-content" id="tab-tools">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+            <div class="glass-section rounded-2xl p-6 text-center reveal hover:border-[var(--accent)] transition-all duration-300 cursor-default">
+              <i class="fab fa-figma text-3xl mb-3" style="color: var(--accent);"></i>
+              <div class="text-sm font-medium">Figma</div>
+            </div>
+            <div class="glass-section rounded-2xl p-6 text-center reveal hover:border-[var(--accent)] transition-all duration-300 cursor-default" style="transition-delay: 0.05s;">
+              <i class="fab fa-sketch text-3xl mb-3" style="color: var(--accent);"></i>
+              <div class="text-sm font-medium">Sketch</div>
+            </div>
+            <div class="glass-section rounded-2xl p-6 text-center reveal hover:border-[var(--accent)] transition-all duration-300 cursor-default" style="transition-delay: 0.1s;">
+              <i class="fas fa-code text-3xl mb-3" style="color: var(--accent);"></i>
+              <div class="text-sm font-medium">VS Code</div>
+            </div>
+            <div class="glass-section rounded-2xl p-6 text-center reveal hover:border-[var(--accent)] transition-all duration-300 cursor-default" style="transition-delay: 0.15s;">
+              <i class="fab fa-git-alt text-3xl mb-3" style="color: var(--accent);"></i>
+              <div class="text-sm font-medium">Git</div>
+            </div>
+            <div class="glass-section rounded-2xl p-6 text-center reveal hover:border-[var(--accent)] transition-all duration-300 cursor-default" style="transition-delay: 0.2s;">
+              <i class="fas fa-terminal text-3xl mb-3" style="color: var(--accent);"></i>
+              <div class="text-sm font-medium">Terminal</div>
+            </div>
+            <div class="glass-section rounded-2xl p-6 text-center reveal hover:border-[var(--accent)] transition-all duration-300 cursor-default" style="transition-delay: 0.25s;">
+              <i class="fab fa-npm text-3xl mb-3" style="color: var(--accent);"></i>
+              <div class="text-sm font-medium">npm</div>
+            </div>
+            <div class="glass-section rounded-2xl p-6 text-center reveal hover:border-[var(--accent)] transition-all duration-300 cursor-default" style="transition-delay: 0.3s;">
+              <i class="fas fa-database text-3xl mb-3" style="color: var(--accent);"></i>
+              <div class="text-sm font-medium">Firebase</div>
+            </div>
+            <div class="glass-section rounded-2xl p-6 text-center reveal hover:border-[var(--accent)] transition-all duration-300 cursor-default" style="transition-delay: 0.35s;">
+              <i class="fas fa-cloud text-3xl mb-3" style="color: var(--accent);"></i>
+              <div class="text-sm font-medium">Vercel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="py-24 px-6" style="border-top: 1px solid var(--border);">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style="color: var(--accent);">Perjalanan</span>
+          <h2 class="font-display font-800 text-4xl md:text-5xl">Pengalaman <span style="color: var(--accent);">kerja</span></h2>
+        </div>
+
+        <div class="max-w-2xl mx-auto relative pl-12">
+          <div class="timeline-line"></div>
+
+          <!-- Item 1 -->
+          <div class="relative mb-12 reveal">
+            <div class="timeline-dot"></div>
+            <div class="glass-section rounded-2xl p-6">
+              <div class="flex flex-wrap items-center gap-3 mb-2">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">2023 — Sekarang</span>
+              </div>
+              <h3 class="font-display font-700 text-lg mb-1">Lead Product Designer</h3>
+              <p class="text-sm mb-3" style="color: var(--accent);">Nusantara Tech — Jakarta</p>
+              <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">Memimpin tim desain 5 orang dalam membangun design system dan mengorkestrasi pengalaman pengguna untuk platform SaaS enterprise dengan 50K+ pengguna aktif.</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative mb-12 reveal" style="transition-delay: 0.1s;">
+            <div class="timeline-dot"></div>
+            <div class="glass-section rounded-2xl p-6">
+              <span class="text-xs font-semibold px-3 py-1 rounded-full mb-2 inline-block" style="background: var(--accent-soft); color: var(--accent);">2021 — 2023</span>
+              <h3 class="font-display font-700 text-lg mb-1">Senior UI/UX Designer</h3>
+              <p class="text-sm mb-3" style="color: var(--accent);">Kreasi Digital Agency — Bandung</p>
+              <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">Mendesain 20+ proyek klien mulai dari e-commerce, fintech, hingga edtech. Meningkatkan konversi rata-rata klien sebesar 35% melalui redesign UX.</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="relative mb-12 reveal" style="transition-delay: 0.2s;">
+            <div class="timeline-dot"></div>
+            <div class="glass-section rounded-2xl p-6">
+              <span class="text-xs font-semibold px-3 py-1 rounded-full mb-2 inline-block" style="background: var(--accent-soft); color: var(--accent);">2019 — 2021</span>
+              <h3 class="font-display font-700 text-lg mb-1">Frontend Developer & Designer</h3>
+              <p class="text-sm mb-3" style="color: var(--accent);">StartupLab — Yogyakarta</p>
+              <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">Peran hibrida mendesain dan mengembangkan interface untuk 3 produk startup dari fase MVP hingga peluncuran publik. Tech stack: React, Tailwind, Figma.</p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="relative reveal" style="transition-delay: 0.3s;">
+            <div class="timeline-dot"></div>
+            <div class="glass-section rounded-2xl p-6">
+              <span class="text-xs font-semibold px-3 py-1 rounded-full mb-2 inline-block" style="background: var(--accent-soft); color: var(--accent);">2018 — 2019</span>
+              <h3 class="font-display font-700 text-lg mb-1">Junior Designer</h3>
+              <p class="text-sm mb-3" style="color: var(--accent);">Visual Studio — Jakarta</p>
+              <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">Memulai karir sebagai desainer grafis, kemudian beralih ke UI/UX design. Mengerjakan branding, social media design, dan web design untuk klien UMKM.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-6" style="border-top: 1px solid var(--border);">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style="color: var(--accent);">Portofolio</span>
+          <h2 class="font-display font-800 text-4xl md:text-5xl">Karya <span style="color: var(--accent);">terpilih</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Card 1 — Large -->
+          <div class="portfolio-card reveal md:row-span-2">
+            <img src="https://picsum.photos/seed/project-fintech/600/800.jpg" alt="Finova App" class="w-full h-full object-cover" style="min-height: 400px;">
+            <div class="portfolio-overlay">
+              <div>
+                <div class="flex gap-2 mb-2">
+                  <span class="tag text-xs">UI/UX</span>
+                  <span class="tag text-xs">Fintech</span>
+                </div>
+                <h3 class="font-display font-700 text-xl mb-1">Finova — Banking App</h3>
+                <p class="text-sm" style="color: var(--fg-muted);">Redesign lengkap aplikasi perbankan digital, meningkatkan NPS sebesar 42 poin.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="portfolio-card reveal" style="transition-delay: 0.1s;">
+            <img src="https://picsum.photos/seed/project-ecommerce/600/400.jpg" alt="TokoKu" class="w-full h-[240px] object-cover">
+            <div class="portfolio-overlay">
+              <div>
+                <div class="flex gap-2 mb-2">
+                  <span class="tag text-xs">E-Commerce</span>
+                </div>
+                <h3 class="font-display font-700 text-lg mb-1">TokoKu — Marketplace</h3>
+                <p class="text-sm" style="color: var(--fg-muted);">Platform marketplace UMKM dengan fitur AR preview produk.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="portfolio-card reveal" style="transition-delay: 0.15s;">
+            <img src="https://picsum.photos/seed/project-saas/600/400.jpg" alt="Cloudbase" class="w-full h-[240px] object-cover">
+            <div class="portfolio-overlay">
+              <div>
+                <div class="flex gap-2 mb-2">
+                  <span class="tag text-xs">SaaS</span>
+                  <span class="tag text-xs">Dashboard</span>
+                </div>
+                <h3 class="font-display font-700 text-lg mb-1">Cloudbase — Analytics</h3>
+                <p class="text-sm" style="color: var(--fg-muted);">Dashboard analitik real-time untuk manajemen data bisnis.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="portfolio-card reveal" style="transition-delay: 0.2s;">
+            <img src="https://picsum.photos/seed/project-health/600/400.jpg" alt="SehatPlus" class="w-full h-[240px] object-cover">
+            <div class="portfolio-overlay">
+              <div>
+                <div class="flex gap-2 mb-2">
+                  <span class="tag text-xs">HealthTech</span>
+                  <span class="tag text-xs">Mobile</span>
+                </div>
+                <h3 class="font-display font-700 text-lg mb-1">SehatPlus — Telemedicine</h3>
+                <p class="text-sm" style="color: var(--fg-muted);">Aplikasi telemedicine dengan fitur konsultasi video dan tracking kesehatan.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="portfolio-card reveal" style="transition-delay: 0.25s;">
+            <img src="https://picsum.photos/seed/project-brand/600/400.jpg" alt="Kopi Nusantara" class="w-full h-[240px] object-cover">
+            <div class="portfolio-overlay">
+              <div>
+                <div class="flex gap-2 mb-2">
+                  <span class="tag text-xs">Branding</span>
+                  <span class="tag text-xs">Packaging</span>
+                </div>
+                <h3 class="font-display font-700 text-lg mb-1">Kopi Nusantara — Brand Identity</h3>
+                <p class="text-sm" style="color: var(--fg-muted);">Identitas visual lengkap untuk brand kopi premium lokal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 px-6" style="border-top: 1px solid var(--border);">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style="color: var(--accent);">Testimoni</span>
+          <h2 class="font-display font-800 text-4xl md:text-5xl">Apa kata <span style="color: var(--accent);">mereka</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="glass-section rounded-2xl p-6 reveal hover:border-[var(--accent)] transition-all duration-300">
+            <div class="flex gap-1 mb-4">
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+            </div>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--fg-muted);">"Arya tidak hanya mendesain tampilan, tapi memahami bisnis kami secara mendalam. Hasil redesign meningkatkan konversi kami 3x lipat dalam 2 bulan pertama."</p>
+            <div class="flex items-center gap-3">
+              <img src="https://picsum.photos/seed/testi1/48/48.jpg" alt="Sarah" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="text-sm font-semibold">Sarah Amalia</div>
+                <div class="text-xs" style="color: var(--fg-muted);">CEO, TokoKu</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-section rounded-2xl p-6 reveal hover:border-[var(--accent)] transition-all duration-300" style="transition-delay: 0.1s;">
+            <div class="flex gap-1 mb-4">
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+            </div>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--fg-muted);">"Kolaborasi paling menyenangkan yang pernah saya alami. Arya selalu datang dengan solusi kreatif dan eksekusi yang rapi. Design system yang dibuat sangat scalable."</p>
+            <div class="flex items-center gap-3">
+              <img src="https://picsum.photos/seed/testi2/48/48.jpg" alt="Budi" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="text-sm font-semibold">Budi Hartono</div>
+                <div class="text-xs" style="color: var(--fg-muted);">CTO, Nusantara Tech</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-section rounded-2xl p-6 reveal hover:border-[var(--accent)] transition-all duration-300" style="transition-delay: 0.2s;">
+            <div class="flex gap-1 mb-4">
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star text-sm" style="color: var(--accent);"></i>
+              <i class="fas fa-star-half-stroke text-sm" style="color: var(--accent);"></i>
+            </div>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--fg-muted);">"Proses desain yang terstruktur dan komunikatif. Arya berhasil menterjemahkan kebutuhan kompleks kami menjadi interface yang intuitif. Sangat merekomendasikan!"</p>
+            <div class="flex items-center gap-3">
+              <img src="https://picsum.photos/seed/testi3/48/48.jpg" alt="Dewi" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="text-sm font-semibold">Dewi Lestari</div>
+                <div class="text-xs" style="color: var(--fg-muted);">PM, Kreasi Digital</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6" style="border-top: 1px solid var(--border);">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16">
+          <!-- Left -->
+          <div class="reveal">
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style="color: var(--accent);">Kontak</span>
+            <h2 class="font-display font-800 text-4xl md:text-5xl leading-tight mb-6">
+              Punya ide?<br><span style="color: var(--accent);">Mari wujudkan.</span>
+            </h2>
+            <p class="mb-8 leading-relaxed" style="color: var(--fg-muted);">
+              Saya selalu terbuka untuk mendiskusikan proyek baru, ide kreatif, atau kesempatan kolaborasi. Jangan ragu untuk menghubungi saya.
+            </p>
+
+            <div class="space-y-4 mb-8">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--accent-soft);">
+                  <i class="fas fa-envelope text-sm" style="color: var(--accent);"></i>
+                </div>
+                <div>
+                  <div class="text-xs" style="color: var(--fg-muted);">Email</div>
+                  <div class="text-sm font-medium">arya@wibisono.design</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--accent-soft);">
+                  <i class="fas fa-phone text-sm" style="color: var(--accent);"></i>
+                </div>
+                <div>
+                  <div class="text-xs" style="color: var(--fg-muted);">Telepon</div>
+                  <div class="text-sm font-medium">+62 812 3456 7890</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--accent-soft);">
+                  <i class="fas fa-location-dot text-sm" style="color: var(--accent);"></i>
+                </div>
+                <div>
+                  <div class="text-xs" style="color: var(--fg-muted);">Lokasi</div>
+                  <div class="text-sm font-medium">Jakarta Selatan, Indonesia</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" class="social-icon" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+              <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+
+          <!-- Right — Form -->
+          <div class="reveal" style="transition-delay: 0.15s;">
+            <form id="contact-form" class="glass-section rounded-2xl p-8 space-y-5">
+              <div>
+                <label class="text-xs font-medium mb-2 block" style="color: var(--fg-muted);">Nama Lengkap</label>
+                <input type="text" class="form-input" placeholder="Masukkan nama Anda" required>
+              </div>
+              <div>
+                <label class="text-xs font-medium mb-2 block" style="color: var(--fg-muted);">Email</label>
+                <input type="email" class="form-input" placeholder="email@contoh.com" required>
+              </div>
+              <div>
+                <label class="text-xs font-medium mb-2 block" style="color: var(--fg-muted);">Jenis Proyek</label>
+                <select class="form-input" style="appearance: none; cursor: pointer;">
+                  <option value="" style="background: var(--bg-secondary);">Pilih jenis proyek</option>
+                  <option value="uiux" style="background: var(--bg-secondary);">UI/UX Design</option>
+                  <option value="web" style="background: var(--bg-secondary);">Web Development</option>
+                  <option value="branding" style="background: var(--bg-secondary);">Branding</option>
+                  <option value="other" style="background: var(--bg-secondary);">Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-medium mb-2 block" style="color: var(--fg-muted);">Pesan</label>
+                <textarea class="form-input" rows="4" placeholder="Ceritakan tentang proyek Anda..." required></textarea>
+              </div>
+              <button type="submit" class="cta-btn w-full">
+                <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 relative z-10" style="border-top: 1px solid var(--border);">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm" style="color: var(--fg-muted);">
+      <div class="font-display font-700" style="color: var(--accent);">AW.</div>
+      <div>Dibuat dengan <i class="fas fa-heart text-xs" style="color: var(--accent);"></i> oleh Arya Wibisono — 2024</div>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-white transition-colors">Privasi</a>
+        <a href="#" class="hover:text-white transition-colors">Ketentuan</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">
+    <i class="fas fa-check-circle mr-2" style="color: var(--accent);"></i>
+    <span id="toast-msg">Pesan berhasil dikirim!</span>
+  </div>
+
+  <script>
+    // ========== Particles ==========
+    (function() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let mouse = { x: -1000, y: -1000 };
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Lacak posisi mouse untuk interaksi partikel
+      document.addEventListener('mousemove', function(e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      // Buat partikel
+      var particleCount = Math.min(80, Math.floor(window.innerWidth / 18));
+      for (var i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          r: Math.random() * 1.5 + 0.5,
+          alpha: Math.random() * 0.4 + 0.1
+        });
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+
+          // Pergerakan
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Batas layar — wrap around
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+
+          // Interaksi mouse — partikel menjauh sedikit
+          var dx = p.x - mouse.x;
+          var dy = p.y - mouse.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            var force = (120 - dist) / 120 * 0.8;
+            p.x += (dx / dist) * force;
+            p.y += (dy / dist) * force;
+          }
+
+          // Gambar partikel
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(0.1, p.r), 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(232, 197, 71, ' + p.alpha + ')';
+          ctx.fill();
+
+          // Garis penghubung antar partikel yang dekat
+          for (var j = i + 1; j < particles.length; j++) {
+            var p2 = particles[j];
+            var ddx = p.x - p2.x;
+            var ddy = p.y - p2.y;
+            var d = Math.sqrt(ddx * ddx + ddy * ddy);
+            if (d < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = 'rgba(232, 197, 71, ' + (0.06 * (1 - d / 120)) + ')';
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(drawParticles);
+      }
+      drawParticles();
+    })();
+
+    // ========== Scroll Reveal (IntersectionObserver) ==========
+    (function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+
+            // Animasi skill bar
+            var fills = entry.target.querySelectorAll('.skill-fill');
+            fills.forEach(function(fill) {
+              fill.classList.add('animated');
+            });
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+
+    // ========== Counter Animation ==========
+    (function() {
+      var counters = document.querySelectorAll('[data-count]');
+      var counted = new Set();
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !counted.has(entry.target)) {
+            counted.add(entry.target);
+            var target = parseInt(entry.target.getAttribute('data-count'));
+            var current = 0;
+            var duration = 1500;
+            var step = target / (duration / 16);
+
+            function update() {
+              current += step;
+              if (current >= target) {
+                entry.target.textContent = target + '+';
+                return;
+              }
+              entry.target.textContent = Math.floor(current) + '+';
+              requestAnimationFrame(update);
+            }
+            update();
+          }
+        });
+      }, { threshold: 0.5 });
+
+      counters.forEach(function(c) { observer.observe(c); });
+    })();
+
+    // ========== Tab Navigation ==========
+    (function() {
+      var btns = document.querySelectorAll('.tab-btn');
+      var contents = document.querySelectorAll('.tab-content');
+
+      btns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var tabId = btn.getAttribute('data-tab');
+
+          // Hapus active dari semua
+          btns.forEach(function(b) { b.classList.remove('active'); });
+          contents.forEach(function(c) { c.classList.remove('active'); });
+
+          // Set active
+          btn.classList.add('active');
+          var target = document.getElementById('tab-' + tabId);
+          if (target) {
+            target.classList.add('active');
+            // Trigger skill bar animation pada tab yang baru aktif
+            setTimeout(function() {
+              var fills = target.querySelectorAll('.skill-fill');
+              fills.forEach(function(fill) { fill.classList.add('animated'); });
+              // Re-observe reveal elements di tab baru
+              var reveals = target.querySelectorAll('.reveal');
+              reveals.forEach(function(r) { r.classList.add('visible'); });
+            }, 50);
+          }
+        });
+      });
+    })();
+
+    // ========== Mobile Menu ==========
+    (function() {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      var isOpen = false;
+
+      btn.addEventListener('click', function() {
+        isOpen = !isOpen;
+        menu.classList.toggle('hidden', !isOpen);
+        btn.innerHTML = isOpen
+          ? '<i class="fas fa-xmark"></i>'
+          : '<i class="fas fa-bars"></i>';
+      });
+
+      // Tutup menu saat link diklik
+      menu.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          isOpen = false;
+          menu.classList.add('hidden');
+          btn.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+      });
+    })();
+
+    // ========== Contact Form ==========
+    (function() {
+      var form = document.getElementById('contact-form');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Validasi sederhana
+        var inputs = form.querySelectorAll('input[required], textarea[required]');
+        var valid = true;
+        inputs.forEach(function(inp) {
+          if (!inp.value.trim()) {
+            valid = false;
+            inp.style.borderColor = '#e85d47';
+            setTimeout(function() { inp.style.borderColor = ''; }, 2000);
+          }
+        });
+
+        if (!valid) {
+          showToast('Mohon lengkapi semua field yang wajib diisi.');
+          return;
+        }
+
+        // Simulasi kirim
+        var submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Mengirim...';
+
+        setTimeout(function() {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Kirim Pesan';
+          form.reset();
+          showToast('Pesan berhasil dikirim! Saya akan segera merespons.');
+        }, 1500);
+      });
+    })();
+
+    // ========== Toast ==========
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(function() {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    // ========== Navbar scroll effect ==========
+    (function() {
+      var nav = document.querySelector('nav');
+      var lastScroll = 0;
+      window.addEventListener('scroll', function() {
+        var currentScroll = window.pageYOffset;
+        if (currentScroll > 100) {
+          nav.style.borderBottomColor = 'rgba(232,197,71,0.1)';
+        } else {
+          nav.style.borderBottomColor = 'var(--border)';
+        }
+        lastScroll = currentScroll;
+      });
+    })();
+  </script>
+</body>
+</html>
